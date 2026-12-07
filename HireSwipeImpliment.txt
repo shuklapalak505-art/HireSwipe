@@ -1,0 +1,112 @@
+HIRESWIPE - PHASE 1 FUNCTIONAL REQUIREMENTS
+==========================================
+
+1. ACCOUNT, LOGIN & ROLE SELECTION (PDF Section 6.1 & 6.2)
+---------------------------------------------------------
+
+- Sign Up (/register): Email, phone, password & confirm password validation ke saath account banta hai, aur automatically 14-day Free Trial start ho jata hai.
+- Sign In (/login): Email + password login (password_verify), Keep me signed in (secure remember-me cookie), aur Google Login (/auth/google - .env me Google keys dalne par active hota hai).
+- Smart Redirect: Login ke baad agar profile nahi hai -> Role Selection; sirf Employer hai -> Employer Home; sirf Job Seeker hai -> Job Seeker Home; dono hain -> Employer Home.
+- Test OTP (/verify-phone): Phase 1 test OTP screen (expiry aur attempt limit ke saath).
+
+
+2. STEP-BY-STEP ONBOARDING WIZARDS (PDF Section 6.2 & 6.3)
+--------------------------------------------------------
+
+Employer Setup (8 Steps):
+    1. Company Name
+    2. Location (Leaflet Map + pin)
+    3. Industry (18 DB industries)
+    4. Position
+    5. Employment Type (Full time, Part time, Internship)
+    6. Salary
+    7. Job Detail
+    8. Company Logo (JPG/PNG <= 1 MB)
+
+Job Seeker Setup (12 Steps):
+    1. Name
+    2. Age
+    3. Location (Map)
+    4. Nationality
+    5. Qualification
+    6. Tickets (1 se 5 tickets + optional PDF certificate)
+    7. Experience (experience < age validation)
+    8. Expected Salary
+    9. Employment Type (Full time, Half time, Casual)
+   10. Industries (multi-select)
+   11. Profile Picture (Cropper.js square crop <= 1 MB)
+   12. CV Upload (PDF <= 5 MB, filename & size ke saath)
+
+
+3. EMPLOYER DASHBOARD & CRUD (PDF Section 5.1, 6.6, 6.7, 6.8)
+------------------------------------------------------------
+
+- Home (/employer/home): Ek baar me ek Candidate Card dikhta hai. Accept karne par active job choose karni hoti hai; Reject karne par candidate dobara Home feed me nahi aata. Card se Full Profile & CV download kar sakte hain.
+
+- Post / Edit / Delete Job (/employer/jobs/create): Company name read-only aata hai; saare dropdowns database se load hote hain; Edit (Edit Job Details / Update Job) aur Soft Delete (SweetAlert confirmation ke saath - purani applications & interviews safe rehte hain).
+
+- Search (/employer/search) ke 4 tabs:
+    a. People: Name search + Industry / Experience / Location filters + Invite modal (same job par duplicate invite blocked hai).
+    b. Job: Employer ki active jobs, applicant count, Edit & Delete buttons.
+    c. Invited: Bheje gaye invitations aur unka status (pending / accepted / declined).
+    d. Applied: Applicants ki list, CV download, aur Accept button.
+
+
+4. JOB SEEKER DASHBOARD & APPLY (PDF Section 5.2, 6.4, 6.5)
+---------------------------------------------------------
+
+- Home (/seeker/home): Ek baar me ek Job Card dikhta hai. Accept (interested) ya Reject (dobara nahi dikhegi). Full details modal bhi open hota hai.
+
+- Apply (/seeker/apply) ke 3 tabs (300ms search + 10/page pagination):
+    a. Invited: Accept karne par "Congratulations! Job accepted!" aur automatic interview; Decline karne par "Application rejected".
+    b. Applied: Formally apply ki gayi jobs.
+    c. More jobs for you: Bachi hui active jobs jahan se Apply kar sakte hain.
+
+
+5. AUTOMATIC MATCHING & INTERVIEWS (PDF Section 6.9)
+---------------------------------------------------
+
+- Jab dono sides (Job Seeker aur Employer) same job ke liye Interested ho jayein YA Job Seeker invitation Accept kare, to system automatically ek Interview create karta hai unique Jitsi Meet video link ke saath.
+- Schedule (/interviews): Dono roles ko same meeting link dikhta hai; sirf authorized participants hi join kar sakte hain.
+
+
+6. NOTIFICATIONS, PROFILE, SWITCH USER & PLANS (PDF Section 6.10, 6.11, 6.12)
+--------------------------------------------------------------------------
+
+- Notifications (/notifications & /notifications/settings): Unread bell badge, mark read / mark all read, aur role-wise notification switches + master switch (logout/login ke baad bhi saved rehta hai).
+- Profile (/profile): Edit Basic Details, Profile Picture / Logo replace, CV replace, aur Switch User (bina sign out kiye Employer <-> Job Seeker switch; agar doosri profile nahi bani to uska wizard open ho jata hai).
+- Update Plan (/subscriptions): 14-day Trial status aur Monthly / Quarterly / Yearly plans (Price to be confirmed, Phase 1 me koi payment gateway nahi hai).
+
+
+
+
+----------------------------------------------------
+Test karne ka sabse aasan tarika (Incognito trick):
+
+Aapko baar-baar logout karne ki zaroorat nahi hai:
+
+Normal Chrome Window me Employer account open rakhein (aapka current login ya employer@example.test).
+Incognito Window (Ctrl + Shift + N) kholein aur usme Job Seeker account se login/register karein (jaise alex@example.test ya naya Sign Up).
+Job Seeker (Incognito) se Employer ki job par Accept (♥) karein (ya Apply → More jobs se Apply karein).
+Employer (Normal Window) me Home par usi candidate ko Accept (♥) karein (aur wahi job select karein), ya Search → Applied me jaakar Accept dabayein.
+Turant "It's a Match!" ka alert aayega aur dono ke Interview (Schedule) page par same Jitsi Meet video link dikhne lagega!
+
+
+////////////////////////////////////Important Info////////////////////////////////////////////////////////////////////////////////////
+Sign In Using
+Yash@gmail.com
+Demo@123
+
+http://localhost/HireSwipe/public/
+http://localhost/HireSwipe/public/login
+
+-----------------------------------------------------------
+Step 1: Database Import Karein (phpMyAdmin me)
+Aapke browser me localhost/phpmyadmin/ pehle se khula hua hai:
+
+Top menu me Import tab par click karein.
+Choose File par click karke select karein: C:\xampp\htdocs\HireSwipe\database\HireSwipe_Database.sql
+Niche Import (Go) button dabaye. Isse hireswipe database, saari 23 tables, master data, aur sample data import ho jayega.
+
+Step 2: Live App Open Karein
+Browser me open : http://localhost/HireSwipe/public/
